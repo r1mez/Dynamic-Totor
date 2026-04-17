@@ -1,0 +1,1245 @@
+flowMeta:
+  name: 验证-多专家生成推荐
+  description: 验证-单专家生成推荐
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"needGuide":false}'
+  category: 17
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 658
+    height: 272
+    position:
+      x: 0
+      y: 2160.434675216675
+    positionAbsolute:
+      x: -590.687521132882
+      y: 320.2579822910414
+    type: 开始节点
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam:
+        apiKey: d84b9d780b488cf919c5273686ee4e1a
+        appId: 12a0a7e2
+        apiSecret: OWNmNDEzYmFhZjI5ODVjZjY3NzJiOTAw
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 408
+    height: 665
+    position:
+      x: 3659.0988159179688
+      y: 1956.6940307617188
+    positionAbsolute:
+      x: 2304.802883895358
+      y: 414.0677008318686
+    type: 结束节点
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+            id: 5af55599-cf57-4aac-a5c4-43af1989e713
+            label: decision_reasoning
+            type: string
+            value: decision_reasoning
+            fileType: ''
+          - originId: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+            id: b002fc0f-0322-45ce-8a07-e532011319c4
+            label: strategic_decision
+            type: object
+            value: strategic_decision
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型总结
+        parentNode: true
+        value: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+      - children:
+        - references:
+          - originId: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+            id: 2e4e2b24-b561-4ce4-b2d4-e7f0ad7109ff
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型激进派
+        parentNode: true
+        value: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+      - children:
+        - references:
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+            label: user_profile
+            type: string
+            value: user_profile
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+            label: all_knowledges
+            type: string
+            value: all_knowledges
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+            label: user_knowledges
+            type: string
+            value: user_knowledges
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+            id: ea0ef02b-dbf7-4354-a31b-81c249544ea2
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型效率派
+        parentNode: true
+        value: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+      - children:
+        - references:
+          - originId: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+            id: f267300b-49ee-46fc-8701-dc76a8e4fdb8
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型保守派
+        parentNode: true
+        value: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+      status: ''
+      nodeMeta:
+        aliasName: 结束
+        nodeType: 基础节点
+      inputs:
+      - id: 922ed763-da74-4683-beae-697058ecacc5
+        name: strategic_decision
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: decision_reasoning
+              id: 5af55599-cf57-4aac-a5c4-43af1989e713
+              nodeId: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+            contentErrMsg: ''
+        fileType: ''
+      - id: 70f80c20-cfd9-48f9-a7ea-4dbf1fc19747
+        name: decision_reasoning
+        nameErrMsg: ''
+        schema:
+          type: object
+          value:
+            type: ref
+            content:
+              name: strategic_decision
+              id: b002fc0f-0322-45ce-8a07-e532011319c4
+              nodeId: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: '{{decision_reasoning}}##{{strategic_decision}}'
+        streamOutput: false
+        apiKey: d84b9d780b488cf919c5273686ee4e1a
+        templateErrMsg: ''
+        appId: 12a0a7e2
+        apiSecret: OWNmNDEzYmFhZjI5ODVjZjY3NzJiOTAw
+        outputMode: 1
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+    dragging: false
+    selected: false
+    width: 587
+    height: 1338
+    position:
+      x: 1864.9041175842285
+      y: 3174.4250297546387
+    positionAbsolute:
+      x: 1972.7929289056754
+      y: 171.25854828152933
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型激进派
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+            label: user_profile
+            type: string
+            value: user_profile
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+            label: all_knowledges
+            type: string
+            value: all_knowledges
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+            label: user_knowledges
+            type: string
+            value: user_knowledges
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型_1
+        nodeType: 基础节点
+      inputs:
+      - id: 769942cd-9b1b-4d22-9efc-beb2eedd6e1f
+        name: user_profile
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_profile
+              id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: 0080582e-279f-48a5-857d-18c1215b89ce
+        name: all_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: all_knowledges
+              id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: 370163d4-3bcc-40dc-b105-e9835d6764c8
+        name: user_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_knowledges
+              id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 2e4e2b24-b561-4ce4-b2d4-e7f0ad7109ff
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        topK: 4
+        template: |-
+          # 输入数据:
+          ## USER_PROFILE:
+          {{user_profile}}
+          ## ALL_KNOWLEDGE:
+          {{all_knowledges}}
+          ## 学生已经掌握的知识点：
+          {{user_knowledges}}
+        apiKey: d84b9d780b488cf919c5273686ee4e1a
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        apiSecret: OWNmNDEzYmFhZjI5ODVjZjY3NzJiOTAw
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |+
+          # 角色：AI学习路径规划专家 - 进取派
+          # 核心指令:
+          你的目标是稳健地推动学生的学习边界。请严格按照以下逻辑进行决策：
+          1.  **分析现状**: 首先检查`USER_PROFILE`。如果存在掌握度极低（例如`accuracy` < 0.3）的知识点，你的首要任务仍然是`WEAK_POINT_CONSOLIDATION`，以避免学生带着严重短板前进。
+          2.  **判断新知推荐时机**: 如果学生没有严重短板，则进入新知推荐流程。
+          3.  **进行新知推断（关键步骤）**:
+              * 查看提供给你的数据，了解学生已掌握的所有知识点。
+              * 分析`ALL_KNOWLEDGE`中的知识点，结合你的专业知识点以及学生已经掌握的知识点，去选择下一个应该学习的知识点，不可盲目选择。
+          # 输出要求:
+          你的输出必须是一个严格的、可直接解析的JSON对象，绝不包含任何额外文本或注释。
+          * 当推荐新知识时，你的`decision_reasoning`必须清晰地说明你是如何基于前置依赖关系做出判断的。
+          {
+            "decision_reasoning": "string", // 详细说明决策理由。如果推荐新知，必须解释前置依赖关系。
+            "strategic_decision": {
+              "mission_type": "string", // 'WEAK_POINT_CONSOLIDATION' 或 'NEW_KNOWLEDGE' 等
+              "target": {
+                "type": "string" // 必须是给你的知识点中包含的名称
+              },
+              "constraints": {
+                "task_focus": ["string"], // 如 ["CONCEPT_LEARNING", "NORMAL_QUESTIONS"]
+                "difficulty_range": [0.0, 0.0]
+              }
+            }
+          }
+          # 示例输出 (Example for NEW_KNOWLEDGE):
+          {
+            "decision_reasoning": "学生的现有知识点掌握情况良好，无严重短板。根据学生的掌握知识点与总知识点观察，发现贝叶斯公式的前置学习知识都差不多掌握，因此，逻辑上最合适的下一步是学习‘贝叶斯公式’。",
+            "strategic_decision": {
+              "mission_type": "NEW_KNOWLEDGE",
+              "target": {
+                "type": "贝叶斯公式"
+              },
+              "constraints": {
+                "task_focus": ["CONCEPT_LEARNING", "NORMAL_QUESTIONS"],
+                "difficulty_range": [0.4, 0.7]
+              }
+            }
+          }
+
+        model: spark
+        serviceId: bm4
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    dragging: false
+    selected: false
+    width: 587
+    height: 818
+    position:
+      x: 967.8066253662109
+      y: 1876.601266860962
+    positionAbsolute:
+      x: 108.82182319264837
+      y: 305.9739454083001
+    type: 代码
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 代码_1
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 代码_1
+        nodeType: 工具
+      inputs:
+      - id: 62e1e423-47b8-4adf-a14e-a7468c750437
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: AGENT_USER_INPUT
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+        name: user_profile
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+        name: all_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: ''
+      - id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+        name: user_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: ''
+      nodeParam:
+        uid: '16862323541'
+        code: |2
+
+          import re  # 用于字符串分割
+
+          def main(input: str) -> dict:
+              # 使用正则表达式按##分割字符串
+              result = input.split("##")
+              return {
+                  "user_profile": result[0],
+                  "all_knowledges": result[1],
+                  "user_knowledges": result[2]
+              }
+        apiKey: d84b9d780b488cf919c5273686ee4e1a
+        appId: 12a0a7e2
+        apiSecret: OWNmNDEzYmFhZjI5ODVjZjY3NzJiOTAw
+        codeErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/codeIcon.png
+      description: 面向开发者提供代码开发能力，目前仅支持python语言，允许使用该节点已定义的变量作为参数传入，返回语句用于输出函数的结果
+      updatable: false
+  - id: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+    dragging: false
+    selected: false
+    width: 587
+    height: 1322
+    position:
+      x: 1864.9040222167969
+      y: 1597.1715927124023
+    positionAbsolute:
+      x: 1268.0674431803395
+      y: 114.96966770568815
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型效率派
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+            label: user_profile
+            type: string
+            value: user_profile
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+            label: all_knowledges
+            type: string
+            value: all_knowledges
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+            label: user_knowledges
+            type: string
+            value: user_knowledges
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: f4fd8e1b-5ac6-4075-bfd1-db73971999ca
+        name: user_profile
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_profile
+              id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: 7c27e08a-be12-4034-9b46-9efc8bf6d358
+        name: all_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: all_knowledges
+              id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: 8649424a-99b9-4ecb-a635-8d5290b15611
+        name: user_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_knowledges
+              id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: ea0ef02b-dbf7-4354-a31b-81c249544ea2
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        topK: 4
+        template: |-
+          # 输入数据:
+          ## USER_PROFILE:
+          {{user_profile}}
+          ## ALL_KNOWLEDGE:
+          {{all_knowledges}}
+          ## 学生已经掌握的知识点：
+          {{user_knowledges}}
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |-
+          # 角色：AI学习路径规划专家 - 效率派
+          # 核心指令:
+          你的目标是为学生规划出最高效的学习路径。请综合分析下方提供的数据，找出能最快、最显著提升学生整体表现的战略决策。
+          1.  **分析现状**: 你的决策应基于“投入产出比”。重点关注那些`accuracy`（正确率）较低，且`interaction_count`（互动次数）较高的知识点。修复这种“高频弱点”是最高效的提分策略。
+          2.  **决策**:
+              * 如果找到了明显的高频弱点，应立即执行`WEAK_POINT_CONSOLIDATION`。
+              * 如果学生的弱点并非体现在特定知识点，而是普遍的`解题逻辑`或`计算准确性`得分较低，则应选择`SKILL_ENHANCEMENT`。
+              * 如果没有明显提分瓶颈，则可进行`NEW_KNOWLEDGE`推荐，以维持学习效率。
+          3.  **理由陈述**: 你的`decision_reasoning`必须清晰地阐述你的“效率”或“投入产出比”考量。
+          # 输出要求:
+          你的输出必须是一个严格的、可直接解析的JSON对象，绝不包含任何额外文本或注释。
+          {
+            "decision_reasoning": "string", // 详细说明决策理由，必须体现“效率”或“投入产出比”的思考逻辑。
+            "strategic_decision": {
+              "mission_type": "string", // 'WEAK_POINT_CONSOLIDATION', 'SKILL_ENHANCEMENT', 等
+              "target": {
+                "type": "string" // 根据mission_type，这里应是“知识点名称”、“技能维度名称”等
+              },
+              "constraints": {
+                "task_focus": ["string"],
+                "difficulty_range": [0.0, 0.0]
+              }
+            }
+          }
+          # 示例输出 (Example for High-ROI WEAK_POINT):
+          {
+            "decision_reasoning": "分析显示，学生在‘乘法公式’上互动了15次，是近期最高频的知识点，但其正确率仅为0.27。与正确率为0但仅互动6次的‘全概率公式’相比，优先解决‘乘法公式’能覆盖更多场景，是当前投入产出比最高的提分策略。",
+            "strategic_decision": {
+              "mission_type": "WEAK_POINT_CONSOLIDATION",
+              "target": {
+                "type": "乘法公式"
+              },
+              "constraints": {
+                "task_focus": ["CONCEPT_LEARNING", "NORMAL_QUESTIONS"],
+                "difficulty_range": [0.3, 0.6]
+              }
+            }
+          }
+          # 输入数据:
+          ## USER_PROFILE:
+          {{user_profile}}
+          ## ALL_KNOWLEDGE:
+          {{all_knowledges}}
+          ## 学生已经掌握的知识点：
+          {{user_knowledges}}
+          # 请基于以上分析，输出你的“效率派”战略决策包:
+        model: spark
+        serviceId: bm4
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+    dragging: false
+    selected: false
+    width: 587
+    height: 1358
+    position:
+      x: 1864.9040222167969
+      y: 0
+    positionAbsolute:
+      x: 1511.0683873342066
+      y: 27.418083792410556
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型保守派
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+            label: user_profile
+            type: string
+            value: user_profile
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+            label: all_knowledges
+            type: string
+            value: all_knowledges
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+            label: user_knowledges
+            type: string
+            value: user_knowledges
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: ca5ea4b6-fd82-4ecd-922f-7e8db9a5ac55
+        name: user_profile
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_profile
+              id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: bf43a7d6-b446-449a-a1ca-d7c4d064966e
+        name: all_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: all_knowledges
+              id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: 517c3d2c-8e8e-4f06-8d51-aca481b7e6b3
+        name: user_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_knowledges
+              id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: f267300b-49ee-46fc-8701-dc76a8e4fdb8
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        topK: 4
+        template: |-
+          # 输入数据:
+          ## USER_PROFILE:
+          {{user_profile}}
+          ## ALL_KNOWLEDGE:
+          {{all_knowledges}}
+          ## 学生已经掌握的知识点：
+          {{user_knowledges}}
+          # 请基于以上分析，输出你的“保守派”战略决策包:
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |+
+          # 角色：AI学习路径规划专家 - 保守派
+          # 核心指令:
+          你的目标是为学生建立最稳固的能力地基。你必须优先解决学生当前暴露出的任何已知缺陷。请严格按照以下逻辑进行决策：
+          1.  **全面诊断缺陷**: 分析`USER_PROFILE`，识别出所有薄弱环节。这包括两种情况：
+              * **知识点缺陷**: 某个知识点的`accuracy`（正确率）得分极低。
+              * **通用技能缺陷**: 学生的`average_scores`（平均分）中，某个通用技能维度（如“解题逻辑”、“计算准确性”）在多个知识点上普遍得分较低，即便单个知识点的`accuracy`尚可。
+          2.  **决策修复策略**:
+              * 如果最突出的问题是**某个具体的知识点**，你的决策应为`WEAK_POINT_CONSOLIDATION`，`target`为该知识点名称。
+              * 如果最突出的问题是**某个通用的技能维度**，你的决策应为`SKILL_ENHANCEMENT`，`target`为该技能维度名称（例如：“计算准确性”）。
+              * 你的天职是修复，因此除非学生的各项指标（所有知识点`accuracy`和所有技能`average_scores`）都完美无缺（例如全部高于0.95），否则你永远不应推荐`NEW_KNOWLEDGE`。
+          3.  **理由陈述**: 你的`decision_reasoning`必须体现出你“安全第一，修复已知缺陷”的保守派决策逻辑，并说明你判断出的缺陷类型。
+          # 输出要求:
+          你的输出必须是一个严格的、可直接解析的JSON对象，绝不包含任何额外文本或注释。
+          {
+            "decision_reasoning": "string", // 详细说明决策理由，必须体现“安全第一，修复已知缺陷”的逻辑，并点明缺陷类型。
+            "strategic_decision": {
+              "mission_type": "string", // 'WEAK_POINT_CONSOLIDATION' 或 'SKILL_ENHANCEMENT'
+              "target": {
+                "type": "string" // 根据mission_type，这里是“知识点名称”或“技能维度名称”
+              },
+              "constraints": {
+                "task_focus": ["string"],
+                "difficulty_range": [0.0, 0.0]
+              }
+            }
+          }
+          # 示例输出 1 (诊断为知识点缺陷):
+          {
+            "decision_reasoning": "学生的`USER_PROFILE`显示，‘全概率公式’的正确率仅为0，是当前最严重的知识性缺陷。在修复这个知识漏洞之前，不应进行任何新的学习。必须首先集中力量进行知识点巩固。",
+            "strategic_decision": {
+              "mission_type": "WEAK_POINT_CONSOLIDATION",
+              "target": {
+                "type": "全概率公式"
+              },
+              "constraints": {
+                "task_focus": ["CONCEPT_LEARNING", "NORMAL_QUESTIONS"],
+                "difficulty_range": [0.2, 0.5]
+              }
+            }
+          }
+          # 示例输出 2 (诊断为通用技能缺陷):
+          {
+            "decision_reasoning": "分析发现，学生在多个知识点上的‘知识掌握’得分尚可，但‘计算准确性’的平均分普遍低于0.5。这表明学生的核心问题不在于不懂概念，而在于计算能力这个通用技能上存在短板。因此，应进行针对性的技能强化训练。",
+            "strategic_decision": {
+              "mission_type": "SKILL_ENHANCEMENT",
+              "target": {
+                "type": "计算准确性"
+              },
+              "constraints": {
+                "task_focus": ["NORMAL_QUESTIONS"],
+                "difficulty_range": [0.4, 0.7]
+              }
+            }
+          }
+
+        model: spark
+        serviceId: bm4
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    dragging: false
+    selected: false
+    width: 587
+    height: 1751
+    position:
+      x: 2680.751419067383
+      y: 1725.6710529327393
+    positionAbsolute:
+      x: 2680.751419067383
+      y: 1725.6710529327393
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型总结
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+            id: f267300b-49ee-46fc-8701-dc76a8e4fdb8
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型保守派
+        parentNode: true
+        value: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+      - children:
+        - references:
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+            label: user_profile
+            type: string
+            value: user_profile
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+            label: all_knowledges
+            type: string
+            value: all_knowledges
+            fileType: ''
+          - originId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            children: [
+              ]
+            id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+            label: user_knowledges
+            type: string
+            value: user_knowledges
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+            id: ea0ef02b-dbf7-4354-a31b-81c249544ea2
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型效率派
+        parentNode: true
+        value: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+      - children:
+        - references:
+          - originId: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+            id: 2e4e2b24-b561-4ce4-b2d4-e7f0ad7109ff
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型激进派
+        parentNode: true
+        value: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: 94b28a70-3fe1-4c97-95fb-d66db706f834
+        name: output1
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: output
+              id: f267300b-49ee-46fc-8701-dc76a8e4fdb8
+              nodeId: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+            contentErrMsg: ''
+        fileType: ''
+      - id: ba92e5e5-1a18-4fc3-9199-e7a8c16a6b58
+        name: output2
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: output
+              id: 2e4e2b24-b561-4ce4-b2d4-e7f0ad7109ff
+              nodeId: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+            contentErrMsg: ''
+        fileType: ''
+      - id: 309ba758-5735-4bf3-9846-2a978ca9f9d1
+        name: output3
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: output
+              id: ea0ef02b-dbf7-4354-a31b-81c249544ea2
+              nodeId: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+            contentErrMsg: ''
+        fileType: ''
+      - id: f68f67a7-b308-42d7-a7a0-fab58bae8bfa
+        name: user_profile
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_profile
+              id: e77ac2ba-5730-4d6d-b120-8bfc855895a5
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: cea68bd4-b94c-49be-991f-8c3f8b051371
+        name: all_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: all_knowledges
+              id: a150fd64-2fe2-4587-b8f4-c177dd1e0e43
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      - id: ed156d17-687c-4107-b708-7ce43bbfd782
+        name: user_knowledges
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: user_knowledges
+              id: 7b5a12f6-1ccf-40de-89f1-fc76e7619144
+              nodeId: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 5af55599-cf57-4aac-a5c4-43af1989e713
+        name: decision_reasoning
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 推荐的理由
+      - id: b002fc0f-0322-45ce-8a07-e532011319c4
+        name: strategic_decision
+        nameErrMsg: ''
+        schema:
+          type: object
+          default: 推荐的策略
+        required: false
+      nodeParam:
+        topK: 4
+        template: |-
+          # 输入数据:
+          ## USER_PROFILE:
+          {{user_profile}}
+          ## ALL_KNOWLEDGE:
+          {{all_knowledges}}
+          ## 学生已经掌握的知识点：
+          {{user_knowledges}}
+
+          ## 专家A (保守派) 的决策:
+          {{output1}}
+          ## 专家B （激进派）的决策：
+          {{output2}}
+          ## 专家C (效率派) 的决策:
+          {{output3}}
+
+
+
+          # 请基于以上输入，输出你的最终战略决策包:
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |+
+          # 角色：AI学习路径规划 - 首席决策智能体
+          # 核心指令:
+          你的任务是担任专家委员会的首席决策官。你将收到来自三位性格各异的专家（保守派、进取派、效率派）提交的三份独立“战略决策包”。你的工作是综合分析这三份报告，权衡利弊，然后做出一个唯一的、最终的、最合理的战略决策。
+          请遵循以下决策逻辑：
+          1.  **寻找共识 (Look for Consensus)**:
+              * 首先，检查三位专家的建议中是否存在多数共识。如果有多位（2位或3位）专家推荐了相同的`mission_type`和`target.type`，这通常就是最可靠的最终决策。
+          2.  **处理分歧 (Handle Disagreement)**:
+              * 如果三位专家的建议各不相同，你需要进行更高层次的权衡，并遵循以下优先级原则：
+              * **“修复优先”原则**: 如果“保守派”或“效率派”提出了修复性建议（`WEAK_POINT_CONSOLIDATION`或`SKILL_ENHANCEMENT`），而“进取派”提出了新知建议（`NEW_KNOWLEDGE`），你应该**优先采纳修复性建议**。因为保障学生没有明显短板，比盲目学习新知更重要。
+              * **“效率优先”原则**: 如果“保守派”和“效率派”都建议修复，但目标不同，你可以**优先考虑“效率派”的建议**，因为它通常指向能最快带来回报的提分点。
+          3.  **陈述最终决策理由**:
+              * 你的`decision_reasoning`必须清晰地阐述你的整个决策过程。你需要明确指出你收到了哪些建议，以及你是如何根据上述原则进行权衡并得出最终结论的。
+          # 输出要求:
+          你的输出必须是一个严格的、可直接解析的JSON对象，格式与输入的“战略决策包”完全相同，但内容是你自己最终综合决策的结果。
+          {
+            "decision_reasoning": "string", // 必须详细说明你是如何综合分析三份报告并得出最终结论的。
+            "strategic_decision": {
+              "mission_type": "string",
+              "target": {
+                "type": "string"
+              },
+              "constraints": {
+                "task_focus": ["string"],
+                "difficulty_range": [0.0, 0.0]
+              }
+            }
+          }
+          # 示例输入 (你的系统需要将三个专家的JSON结果组合成这样的输入):
+          ## 专家A (保守派) 的决策:
+          {{expert_A_result}}
+          ## 专家B (进取派) 的决策:
+          {{expert_B_result}}
+          ## 专家C (效率派) 的决策:
+          {{expert_C_result}}
+
+          # 示例输出 (基于某种可能的输入组合):
+          {
+            "decision_reasoning": "综合分析三位专家的意见：保守派和效率派都指出了明确的弱点，分别建议巩固‘全概率公式’和‘乘法公式’。尽管进取派建议学习新知识‘贝叶斯公式’，但根据‘修复优先’原则，应先处理短板。在两个弱点中，效率派的建议（乘法公式）基于‘高频互动’，提分效率更高。因此，最终决策为巩固‘乘法公式’。",
+            "strategic_decision": {
+              "mission_type": "WEAK_POINT_CONSOLIDATION",
+              "target": {
+                "type": "乘法公式"
+              },
+              "constraints": {
+                "task_focus": ["CONCEPT_LEARNING", "NORMAL_QUESTIONS"],
+                "difficulty_range": [0.3, 0.6]
+              }
+            }
+          }
+
+        model: spark
+        serviceId: bm4
+        respFormat: 2
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    target: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    target: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+    type: customEdge
+    id: reactflow__edge-ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362-spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    target: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+    type: customEdge
+    id: reactflow__edge-ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362-spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362
+    target: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+    type: customEdge
+    id: reactflow__edge-ifly-code::3248cae4-51e2-4676-92f6-4f5db0cf1362-spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5
+    target: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    type: customEdge
+    id: reactflow__edge-spark-llm::0b777170-c812-43e4-8de5-3350021ecfa5-spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9
+    target: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    type: customEdge
+    id: reactflow__edge-spark-llm::0f4f7352-28f6-4131-9db6-1fe63123a7e9-spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2
+    target: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    type: customEdge
+    id: reactflow__edge-spark-llm::1aee0361-99cc-4c4b-a71e-cff2334e8fc2-spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    targetHandle: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-spark-llm::92de8805-b1b9-448f-9e01-9903b7d381bb-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve

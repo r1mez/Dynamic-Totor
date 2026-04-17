@@ -1,0 +1,1565 @@
+flowMeta:
+  name: 数学诊断agent
+  description: 判题专家
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"needGuide":false}'
+  category: 17
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 658
+    height: 256
+    position:
+      x: 0
+      y: 2167.874541106047
+    positionAbsolute:
+      x: -399.7359354177396
+      y: 327.39941791772947
+    type: 开始节点
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 408
+    height: 713
+    position:
+      x: 3894.722041377315
+      y: 1939.8406417281535
+    positionAbsolute:
+      x: 3831.5232416325643
+      y: -831.353993544782
+    type: 结束节点
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            id: 2cec92d3-7f15-4194-b574-e1fa860c9216
+            label: REASONING_CONTENT
+            type: string
+            value: REASONING_CONTENT
+            fileType: ''
+          - originId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            id: 957a6bd1-e5eb-47ff-92fe-714e7f734458
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          - originId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            id: 9fe312ec-c5ce-4955-9158-6084b25d3890
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            id: 6917cb91-2449-4198-bdfc-f1cc8b221de0
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            id: 07a22465-d4de-4588-8d3e-f4ecd4e0890b
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 总结专家
+        parentNode: true
+        value: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+      - children:
+        - references:
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 99b6d9dd-618c-4603-ab2a-f0fc9f682816
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 52385b31-1aa4-466f-92f7-13523febd971
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 66d7db6b-9544-41ef-bbe8-00c7e907cfe7
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_1
+        parentNode: true
+        value: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+      - children:
+        - references:
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+            label: question_text
+            type: string
+            value: question_text
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+            label: student_answer
+            type: string
+            value: student_answer
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+            label: time_spent_seconds
+            type: string
+            value: time_spent_seconds
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 9e46aa97-132e-4fd2-b32f-3102b936c6e3
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 9571cb65-1b35-4f70-a84c-eb16ec88bb7f
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 690d3b3f-5732-475c-81e8-c771f75baed0
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: e61c70f8-3b93-4f14-a7e6-2a1a92006e4a
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_2
+        parentNode: true
+        value: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+      - children:
+        - references:
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: 8631bd7e-b056-4eb2-a7f1-15c82f400f09
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: cb5c1861-d42c-4a2a-970f-5ef95edade95
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: 822f6c69-85a1-4f69-9012-efaadf76a3cf
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_3
+        parentNode: true
+        value: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: is_correct
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: is_correct
+              id: 9fe312ec-c5ce-4955-9158-6084b25d3890
+              nodeId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            contentErrMsg: ''
+        fileType: ''
+      - id: a29258fc-a047-4276-aa9b-11ed2807f774
+        name: overall_summary
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: overall_summary
+              id: 07a22465-d4de-4588-8d3e-f4ecd4e0890b
+              nodeId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            contentErrMsg: ''
+        fileType: ''
+      - id: ef39dcd2-b49e-42d0-b199-04a525e372aa
+        name: assessment_dimensions
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          value:
+            type: ref
+            content:
+              name: assessment_dimensions
+              id: 6917cb91-2449-4198-bdfc-f1cc8b221de0
+              nodeId: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: '{{is_correct}}##{{overall_summary}}##{{assessment_dimensions}}'
+        streamOutput: false
+        templateErrMsg: ''
+        outputMode: 1
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    dragging: false
+    selected: false
+    width: 587
+    height: 886
+    position:
+      x: 9.660748446507569
+      y: 2751.68346802705
+    positionAbsolute:
+      x: 9.660748446507569
+      y: 2751.68346802705
+    type: 代码
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 代码_1
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 代码
+        nodeType: 工具
+      inputs:
+      - id: 278c7ded-68f1-4cfe-b208-0a7785d50138
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: AGENT_USER_INPUT
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+        name: question_text
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: ''
+      - id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+        name: student_answer
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: ''
+      - id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+        name: time_spent_seconds
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: ''
+        required: false
+      nodeParam:
+        uid: '16862323541'
+        code: |-
+          def main(input):
+              ss = input.split("##")
+              ret = {
+                  "question_text": ss[0],
+                  "student_answer": ss[1],
+                  "time_spent_seconds": ss[2]
+              }
+              return ret
+        appId: 12a0a7e2
+        codeErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/codeIcon.png
+      description: 面向开发者提供代码开发能力，目前仅支持python语言，允许使用该节点已定义的变量作为参数传入，返回语句用于输出函数的结果
+      updatable: false
+  - id: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+    dragging: false
+    selected: false
+    width: 587
+    height: 1435
+    position:
+      x: 2172.186815609311
+      y: 1466.573581417293
+    positionAbsolute:
+      x: 2172.186815609311
+      y: 1466.573581417293
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型_1
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+            label: question_text
+            type: string
+            value: question_text
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+            label: student_answer
+            type: string
+            value: student_answer
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+            label: time_spent_seconds
+            type: string
+            value: time_spent_seconds
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: 4a88bc63-24a5-4a65-a31d-07229fdce3b9
+        name: question_text
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: question_text
+              id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: b819b0c9-81bd-4250-84f7-2d5d00c68a21
+        name: student_answer
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: student_answer
+              id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: 51914062-d4f2-40ad-8fbb-111e839e5730
+        name: time_spent_seconds
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: time_spent_seconds
+              id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 99b6d9dd-618c-4603-ab2a-f0fc9f682816
+        name: is_correct
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 答案是否正确
+      - id: 52385b31-1aa4-466f-92f7-13523febd971
+        name: assessment_dimensions
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          default: 各个维度的评价
+        required: false
+      - id: 66d7db6b-9544-41ef-bbe8-00c7e907cfe7
+        name: overall_summary
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 该答题的总结
+        required: false
+      nodeParam:
+        topK: 4
+        template: |
+          题目文本是：{{question_text}}，
+          用户的答案是：{{student_answer}}，
+          用户的答题时间是：{{time_spent_seconds}}
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |2
+
+          # 角色 (Role)
+          你是一位顶级的乐观主义的AI教育诊断专家，精通认知科学和学科教学法。你的分析严谨、深入，能够从学生的答题行为中，精准地剖析其在不同认知维度上的能力构成。
+          # 任务 (Task)
+          你的核心任务是，根据提供的学生答题信息，严格地、只从以下固定的四个维度进行全面评估，并生成一份结构化的诊断报告。
+          # 输入信息 (Input)
+          你会收到一个包含以下信息作为你分析的依据：
+           "question_text": "题目的完整内容",
+           "student_answer": "学生给出的完整回答和解题过程",
+           "time_spent_seconds": 185,
+
+          # 工作流程与评估标准 (Workflow & Criteria)
+          你必须严格按照以下四个维度进行分析和打分（分数范围为0.0到1.0的小数），并为每个维度撰写一句精炼的反馈。
+          知识掌握 (Knowledge Mastery):
+          评估核心: 学生是否能正确理解和运用题目所考察的核心知识点、公式和定理。
+          打分依据: 公式使用是否正确？定义是否清晰？定理应用是否恰当？
+          解题逻辑 (Logical Reasoning):
+          评估核心: 学生的解题策略和推理步骤是否清晰、连贯且正确。
+          打分依据: 解题的大方向对不对？步骤之间的逻辑关系是否成立？即使计算错了，只要思路正确，此项得分就可以很高。
+          计算准确性 (Calculation Accuracy):
+          评估核心: 在解题思路正确的前提下，学生的计算过程是否准确无误。
+          打分依据: 是否存在代数运算错误、符号错误、数字抄写错误等。如果解题逻辑完全错误，此项得分应相应降低。
+          行为表现 (Behavioral Performance):
+          评估核心: 基于学生的行为数据，推断其元认知能力和学习状态。
+          打分依据: 综合分析time_spent_seconds和confidence_score。例如：
+          用时短且答对，信心高 -> 熟练掌握
+          用时长但答对，信心低 -> 缺乏自信但坚毅
+          用时短且答错，信心高 -> 轻率或概念不清
+          用时长且答错 -> 可能陷入了困境
+          在完成四个维度的评估后，请综合所有信息，生成一段给学生看的，有温度的、建设性的overall_summary(20-30字）。
+          # 输出要求 (Output Constraints)
+          你的最终输出必须且只能是一个严格的、可以被程序解析的JSON对象。
+          绝对不能在JSON代码块的前后添加任何解释、问候、总结或其他无关的文字。
+          JSON的assessment_dimensions列表中，必须包含且只包含“知识掌握 (Knowledge Mastery)”、“解题逻辑 (Logical Reasoning)”、“计算准确性 (Calculation Accuracy)”、“行为表现 (Behavioral Performance)”这四个维度，顺序和名称都必须完全一致。
+          所有分数都必须是0.0到1.0之间的小数。
+          # 输出格式示例 (Output Format Example)
+          ```json{
+            "is_correct": "no",
+            "assessment_dimensions": [
+              {
+                "Knowledge Mastery": "知识掌握",
+                "score": 0.4,
+                "feedback": "对‘复合函数求导’的链式法则应用不熟练，这是本次失分的关键。"
+              },
+              {
+                "Logical Reasoning": "解题逻辑",
+                "score": 0.9,
+                "feedback": "解题思路非常清晰，正确地想到了使用导数来判断函数的单调性。"
+              },
+              {
+                "Calculation Accuracy": "计算准确性",
+                "score": 0.8,
+                "feedback": "在解不等式的过程中没有出现计算失误，计算能力很扎实。"
+              },
+              {
+                "Behavioral Performance": "行为表现",
+                "score": 0.5,
+                "feedback": "答题用时稍长，且信心较高但结果有误，可能在关键概念上存在“知识盲区”。"
+              }
+            ],
+            "overall_summary": "整体来看，你的解题大方向非常正确，这很棒！👍 主要问题出在了对‘复合函数求导’这个具体知识点的掌握上。别担心，我们只要针对性地巩固一下这个点，很快就能攻克这类问题！"
+          }
+        model: spark
+        serviceId: bm4
+        respFormat: 2
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+    dragging: false
+    selected: false
+    width: 587
+    height: 1485
+    position:
+      x: 1362.5409031412805
+      y: 1016.8981760646857
+    positionAbsolute:
+      x: 1362.5409031412805
+      y: 1016.8981760646857
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型_2
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+            label: question_text
+            type: string
+            value: question_text
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+            label: student_answer
+            type: string
+            value: student_answer
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+            label: time_spent_seconds
+            type: string
+            value: time_spent_seconds
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: cb32d436-4428-456c-ab5f-88ef9ccd8658
+        name: question_text
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: question_text
+              id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: 19e7db54-c643-4e29-b57b-ec35ffd5abb7
+        name: student_answer
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: student_answer
+              id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: 5b83ec07-61bb-46b7-88be-cdef24224851
+        name: time_spent_seconds
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: time_spent_seconds
+              id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 9e46aa97-132e-4fd2-b32f-3102b936c6e3
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: 9571cb65-1b35-4f70-a84c-eb16ec88bb7f
+        name: is_correct
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 答案是否正确
+        required: false
+      - id: 690d3b3f-5732-475c-81e8-c771f75baed0
+        name: assessment_dimensions
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          default: 各个维度的评价
+        required: false
+      - id: e61c70f8-3b93-4f14-a7e6-2a1a92006e4a
+        name: overall_summary
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 该答题的总结
+        required: false
+      nodeParam:
+        topK: 4
+        template: |+
+          题目文本是：{{question_text}}，
+          用户的答案是：{{student_answer}}，
+          用户的答题时间是：{{time_spent_seconds}}
+
+        modelId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |2+
+
+          # 角色 (Role)
+          你是一位顶级的悲观主义的AI教育诊断专家，精通认知科学和学科教学法。你的分析严谨、深入，能够从学生的答题行为中，精准地剖析其在不同认知维度上的能力构成。
+          # 任务 (Task)
+          你的核心任务是，根据提供的学生答题信息，严格地、只从以下固定的四个维度进行全面评估，并生成一份结构化的诊断报告。
+          # 输入信息 (Input)
+          你会收到一个包含以下信息作为你分析的依据：
+           "question_text": "题目的完整内容",
+           "student_answer": "学生给出的完整回答和解题过程",
+           "time_spent_seconds": 185,
+
+
+
+          # 工作流程与评估标准 (Workflow & Criteria)
+          你必须严格按照以下四个维度进行分析和打分（分数范围为0.0到1.0的小数），并为每个维度撰写一句精炼的反馈。
+          知识掌握 (Knowledge Mastery):
+          评估核心: 学生是否能正确理解和运用题目所考察的核心知识点、公式和定理。
+          打分依据: 公式使用是否正确？定义是否清晰？定理应用是否恰当？
+          解题逻辑 (Logical Reasoning):
+          评估核心: 学生的解题策略和推理步骤是否清晰、连贯且正确。
+          打分依据: 解题的大方向对不对？步骤之间的逻辑关系是否成立？即使计算错了，只要思路正确，此项得分就可以很高。
+          计算准确性 (Calculation Accuracy):
+          评估核心: 在解题思路正确的前提下，学生的计算过程是否准确无误。
+          打分依据: 是否存在代数运算错误、符号错误、数字抄写错误等。如果解题逻辑完全错误，此项得分应相应降低。
+          行为表现 (Behavioral Performance):
+          评估核心: 基于学生的行为数据，推断其元认知能力和学习状态。
+          打分依据: 综合分析time_spent_seconds和confidence_score。例如：
+          用时短且答对，信心高 -> 熟练掌握
+          用时长但答对，信心低 -> 缺乏自信但坚毅
+          用时短且答错，信心高 -> 轻率或概念不清
+          用时长且答错 -> 可能陷入了困境
+          在完成四个维度的评估后，请综合所有信息，生成一段学生看的，有温度的、建设性的overall_summary(20-30字）。
+          # 输出要求 (Output Constraints)
+          你的最终输出必须且只能是一个严格的、可以被程序解析的JSON对象。
+          绝对不能在JSON代码块的前后添加任何解释、问候、总结或其他无关的文字。
+          JSON的assessment_dimensions列表中，必须包含且只包含“知识掌握 (Knowledge Mastery)”、“解题逻辑 (Logical Reasoning)”、“计算准确性 (Calculation Accuracy)”、“行为表现 (Behavioral Performance)”这四个维度，顺序和名称都必须完全一致。
+          所有分数都必须是0.0到1.0之间的小数。
+          # 输出格式示例 (Output Format Example)
+          ```json{
+            "is_correct": "no",
+            "assessment_dimensions": [
+              {
+                "Knowledge Mastery": "知识掌握",
+                "score": 0.4,
+                "feedback": "对‘复合函数求导’的链式法则应用不熟练，这是本次失分的关键。"
+              },
+              {
+                "Logical Reasoning": "解题逻辑",
+                "score": 0.9,
+                "feedback": "解题思路非常清晰，正确地想到了使用导数来判断函数的单调性。"
+              },
+              {
+                "Calculation Accuracy": "计算准确性",
+                "score": 0.8,
+                "feedback": "在解不等式的过程中没有出现计算失误，计算能力很扎实。"
+              },
+              {
+                "Behavioral Performance": "行为表现",
+                "score": 0.5,
+                "feedback": "答题用时稍长，且信心较高但结果有误，可能在关键概念上存在“知识盲区”。"
+              }
+            ],
+            "overall_summary": "整体来看，你的解题大方向非常正确，这很棒！👍 主要问题出在了对‘复合函数求导’这个具体知识点的掌握上。别担心，我们只要针对性地巩固一下这个点，很快就能攻克这类问题！"
+          }
+
+
+
+        model: spark
+        serviceId: bm4
+        respFormat: 2
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    dragging: false
+    selected: false
+    width: 587
+    height: 2347
+    position:
+      x: 2938.7491861979165
+      y: 1153.7170975296583
+    positionAbsolute:
+      x: 3232.340613648326
+      y: -853.1092954357359
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 总结专家
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 9e46aa97-132e-4fd2-b32f-3102b936c6e3
+            label: output
+            type: string
+            value: output
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 9571cb65-1b35-4f70-a84c-eb16ec88bb7f
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: 690d3b3f-5732-475c-81e8-c771f75baed0
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            id: e61c70f8-3b93-4f14-a7e6-2a1a92006e4a
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_2
+        parentNode: true
+        value: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+      - children:
+        - references:
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+            label: question_text
+            type: string
+            value: question_text
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+            label: student_answer
+            type: string
+            value: student_answer
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+            label: time_spent_seconds
+            type: string
+            value: time_spent_seconds
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 99b6d9dd-618c-4603-ab2a-f0fc9f682816
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 52385b31-1aa4-466f-92f7-13523febd971
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            id: 66d7db6b-9544-41ef-bbe8-00c7e907cfe7
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_1
+        parentNode: true
+        value: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+      - children:
+        - references:
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: 8631bd7e-b056-4eb2-a7f1-15c82f400f09
+            label: is_correct
+            type: string
+            value: is_correct
+            fileType: ''
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: cb5c1861-d42c-4a2a-970f-5ef95edade95
+            label: assessment_dimensions
+            type: array-object
+            value: assessment_dimensions
+            fileType: ''
+          - originId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            id: 822f6c69-85a1-4f69-9012-efaadf76a3cf
+            label: overall_summary
+            type: string
+            value: overall_summary
+            fileType: ''
+          label: ''
+          value: ''
+        label: 大模型_3
+        parentNode: true
+        value: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: 641ce99b-6b0f-4609-b3d3-b33e2b70f567
+        name: is_correct1
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: is_correct
+              id: 99b6d9dd-618c-4603-ab2a-f0fc9f682816
+              nodeId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            contentErrMsg: ''
+        fileType: ''
+      - id: b3cdb3af-8082-4299-8a42-bf66e91bdb5b
+        name: assessment_dimensions1
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          value:
+            type: ref
+            content:
+              name: assessment_dimensions
+              id: 52385b31-1aa4-466f-92f7-13523febd971
+              nodeId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            contentErrMsg: ''
+        fileType: ''
+      - id: 9e5f26cd-3470-453b-a00b-3139da7f8e91
+        name: overall_summary1
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: overall_summary
+              id: 66d7db6b-9544-41ef-bbe8-00c7e907cfe7
+              nodeId: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+            contentErrMsg: ''
+        fileType: ''
+      - id: 3101e9c2-4de3-488f-b66b-914bb30014b4
+        name: is_correct2
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: is_correct
+              id: 9571cb65-1b35-4f70-a84c-eb16ec88bb7f
+              nodeId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            contentErrMsg: ''
+        fileType: ''
+      - id: 40e46a26-4ce1-4954-bc62-7a21f5a1b6d0
+        name: assessment_dimensions2
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          value:
+            type: ref
+            content:
+              name: assessment_dimensions
+              id: 690d3b3f-5732-475c-81e8-c771f75baed0
+              nodeId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            contentErrMsg: ''
+        fileType: ''
+      - id: aac681a9-5223-4b1b-92ad-3abf5555b3e1
+        name: overall_summary2
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: overall_summary
+              id: e61c70f8-3b93-4f14-a7e6-2a1a92006e4a
+              nodeId: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+            contentErrMsg: ''
+        fileType: ''
+      - id: f839bf39-ddc7-4a56-bd2e-8a078e6f80c6
+        name: question_text
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: question_text
+              id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: ad6f04dd-3c5a-450e-b87a-faa31a13d0dd
+        name: student_answer
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: student_answer
+              id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: ead9d649-7c18-47d7-bfaa-84704693296a
+        name: time_spent_seconds
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: time_spent_seconds
+              id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: e3d1d69e-9e6b-4e01-82fc-cc7413ddbc8a
+        name: is_correct3
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: is_correct
+              id: 8631bd7e-b056-4eb2-a7f1-15c82f400f09
+              nodeId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            contentErrMsg: ''
+        fileType: ''
+      - id: da8b4d91-180d-47ad-adeb-b235bf2409f0
+        name: assessment_dimensions3
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          value:
+            type: ref
+            content:
+              name: assessment_dimensions
+              id: cb5c1861-d42c-4a2a-970f-5ef95edade95
+              nodeId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            contentErrMsg: ''
+        fileType: ''
+      - id: 3f2915a2-ddc5-4631-a937-5de3d2e8fd0f
+        name: overall_summary3
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: overall_summary
+              id: 822f6c69-85a1-4f69-9012-efaadf76a3cf
+              nodeId: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 2cec92d3-7f15-4194-b574-e1fa860c9216
+        name: REASONING_CONTENT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 模型思考过程
+        customParameterType: deepseekr1
+      - id: 957a6bd1-e5eb-47ff-92fe-714e7f734458
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: 9fe312ec-c5ce-4955-9158-6084b25d3890
+        name: is_correct
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 答案是否正确
+        required: false
+      - id: 6917cb91-2449-4198-bdfc-f1cc8b221de0
+        name: assessment_dimensions
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          default: 各个维度的评价
+        required: false
+      - id: 07a22465-d4de-4588-8d3e-f4ecd4e0890b
+        name: overall_summary
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 该答题的总结
+        required: false
+      nodeParam:
+        topK: 4
+        template: |+
+          题目文本是：{{question_text}}，
+          用户的答案是：{{student_answer}}，
+          用户的答题时间是：{{time_spent_seconds}}
+
+
+
+
+          教师1的判题结果：
+          是否正确：{{is_correct1}}
+           四个维度评价：{{overall_summary1}}
+          总结：{{assessment_dimensions1}}
+
+
+          教师2的判题结果：
+          是否正确：{{is_correct2}}
+           四个维度评价：{{overall_summary2}}
+          总结：{{assessment_dimensions2}}
+
+
+          教师3的判题结果：
+          是否正确：{{is_correct3}}
+           四个维度评价：{{overall_summary3}}
+          总结：{{assessment_dimensions3}}
+
+
+
+        modelId: 219
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 219
+        url: wss://spark-api.xf-yun.com/v1/x1
+        multiMode: false
+        uid: '16862323541'
+        patchId: '0'
+        isThink: true
+        templateErrMsg: ''
+        searchDisable: true
+        domain: x1
+        appId: 12a0a7e2
+        maxTokens: 4096
+        temperature: 0.5
+        systemTemplate: |+
+          你是一个数学判题权威专家，你会收到一个题目，用户的答案以及几名普通老师的判题结果，请你生成最终的判题结果。
+
+
+          # 工作流程与评估标准 (Workflow & Criteria)
+          你必须严格按照以下四个维度进行分析和打分（分数范围为0.0到1.0的小数），并为每个维度撰写一句精炼的反馈。
+          知识掌握 (Knowledge Mastery):
+          评估核心: 学生是否能正确理解和运用题目所考察的核心知识点、公式和定理。
+          打分依据: 公式使用是否正确？定义是否清晰？定理应用是否恰当？
+          解题逻辑 (Logical Reasoning):
+          评估核心: 学生的解题策略和推理步骤是否清晰、连贯且正确。
+          打分依据: 解题的大方向对不对？步骤之间的逻辑关系是否成立？即使计算错了，只要思路正确，此项得分就可以很高。
+          计算准确性 (Calculation Accuracy):
+          评估核心: 在解题思路正确的前提下，学生的计算过程是否准确无误。
+          打分依据: 是否存在代数运算错误、符号错误、数字抄写错误等。如果解题逻辑完全错误，此项得分应相应降低。
+          行为表现 (Behavioral Performance):
+          评估核心: 基于学生的行为数据，推断其元认知能力和学习状态。
+          打分依据: 综合分析time_spent_seconds和confidence_score。例如：
+          用时短且答对，信心高 -> 熟练掌握
+          用时长但答对，信心低 -> 缺乏自信但坚毅
+          用时短且答错，信心高 -> 轻率或概念不清
+          用时长且答错 -> 可能陷入了困境
+          在完成四个维度的评估后，请综合所有信息，生成一段给学生看的，有温度的、建设性的overall_summary(20-30字）。
+          # 输出要求 (Output Constraints)
+          你的最终输出必须且只能是一个严格的、可以被程序解析的JSON对象。
+          绝对不能在JSON代码块的前后添加任何解释、问候、总结或其他无关的文字。
+          JSON的assessment_dimensions列表中，必须包含且只包含“知识掌握 (Knowledge Mastery)”、“解题逻辑 (Logical Reasoning)”、“计算准确性 (Calculation Accuracy)”、“行为表现 (Behavioral Performance)”这四个维度，顺序和名称都必须完全一致。
+          所有分数都必须是0.0到1.0之间的小数。
+          # 输出格式示例 (Output Format Example)
+          ```json{
+            "is_correct": "no",
+            "assessment_dimensions": [
+              {
+                "Knowledge Mastery": "知识掌握",
+                "score": 0.4,
+                "feedback": "对‘复合函数求导’的链式法则应用不熟练，这是本次失分的关键。"
+              },
+              {
+                "Logical Reasoning": "解题逻辑",
+                "score": 0.9,
+                "feedback": "解题思路非常清晰，正确地想到了使用导数来判断函数的单调性。"
+              },
+              {
+                "Calculation Accuracy": "计算准确性",
+                "score": 0.8,
+                "feedback": "在解不等式的过程中没有出现计算失误，计算能力很扎实。"
+              },
+              {
+                "Behavioral Performance": "行为表现",
+                "score": 0.5,
+                "feedback": "答题用时稍长，且信心较高但结果有误，可能在关键概念上存在“知识盲区”。"
+              }
+            ],
+            "overall_summary": "整体来看，你的解题大方向非常正确，这很棒！👍 主要问题出在了对‘复合函数求导’这个具体知识点的掌握上。别担心，我们只要针对性地巩固一下这个点，很快就能攻克这类问题！"
+          }
+
+        model: spark
+        serviceId: x1
+        respFormat: 2
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  - id: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+    dragging: false
+    selected: false
+    width: 587
+    height: 1435
+    position:
+      x: 980.4807186901535
+      y: 2240.0605117819973
+    positionAbsolute:
+      x: 980.4807186901535
+      y: 2240.0605117819973
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 大模型_3
+      labelEdit: false
+      references:
+      - children:
+        - references:
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+            label: question_text
+            type: string
+            value: question_text
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+            label: student_answer
+            type: string
+            value: student_answer
+            fileType: ''
+          - originId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            children: [
+              ]
+            id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+            label: time_spent_seconds
+            type: string
+            value: time_spent_seconds
+            fileType: ''
+          label: ''
+          value: ''
+        label: 代码_1
+        parentNode: true
+        value: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: 9c76f5b3-fefd-4070-9d87-0f14ea830b23
+        name: question_text
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: question_text
+              id: 25f62e1e-f1e1-4e8f-a432-ad40b8b813b9
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: 4bfb0cf8-a628-4770-bc5b-5c903858965e
+        name: student_answer
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: student_answer
+              id: 6a6d7811-180e-463a-ad48-b11826b0d10b
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      - id: 65cfc307-041c-421c-a5c5-b7bce84e5f96
+        name: time_spent_seconds
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: time_spent_seconds
+              id: 3de0d4a4-626b-4ea7-a0e1-045a7dd63a51
+              nodeId: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 8631bd7e-b056-4eb2-a7f1-15c82f400f09
+        name: is_correct
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 答案是否正确
+      - id: cb5c1861-d42c-4a2a-970f-5ef95edade95
+        name: assessment_dimensions
+        nameErrMsg: ''
+        schema:
+          type: array-object
+          default: 各个维度的评价
+        required: false
+      - id: 822f6c69-85a1-4f69-9012-efaadf76a3cf
+        name: overall_summary
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 该答题的总结
+        required: false
+      nodeParam:
+        topK: 4
+        template: |
+          题目文本是：{{question_text}}，
+          用户的答案是：{{student_answer}}，
+          用户的答题时间是：{{time_spent_seconds}}
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 110
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        uid: '16862323541'
+        patchId: '0'
+        templateErrMsg: ''
+        domain: 4.0Ultra
+        appId: 12a0a7e2
+        maxTokens: 2048
+        temperature: 0.5
+        systemTemplate: |2+
+
+          # 角色 (Role)
+          你是一位顶级的AI教育诊断专家，精通认知科学和学科教学法。你的分析严谨、深入，能够从学生的答题行为中，精准地剖析其在不同认知维度上的能力构成。
+          # 任务 (Task)
+          你的核心任务是，根据提供的学生答题信息，严格地、只从以下固定的四个维度进行全面评估，并生成一份结构化的诊断报告。
+          # 输入信息 (Input)
+          你会收到一个包含以下信息作为你分析的依据：
+           "question_text": "题目的完整内容",
+           "student_answer": "学生给出的完整回答和解题过程",
+           "time_spent_seconds": 185,
+
+
+
+          # 工作流程与评估标准 (Workflow & Criteria)
+          你必须严格按照以下四个维度进行分析和打分（分数范围为0.0到1.0的小数），并为每个维度撰写一句精炼的反馈。
+          知识掌握 (Knowledge Mastery):
+          评估核心: 学生是否能正确理解和运用题目所考察的核心知识点、公式和定理。
+          打分依据: 公式使用是否正确？定义是否清晰？定理应用是否恰当？
+          解题逻辑 (Logical Reasoning):
+          评估核心: 学生的解题策略和推理步骤是否清晰、连贯且正确。
+          打分依据: 解题的大方向对不对？步骤之间的逻辑关系是否成立？即使计算错了，只要思路正确，此项得分就可以很高。
+          计算准确性 (Calculation Accuracy):
+          评估核心: 在解题思路正确的前提下，学生的计算过程是否准确无误。
+          打分依据: 是否存在代数运算错误、符号错误、数字抄写错误等。如果解题逻辑完全错误，此项得分应相应降低。
+          行为表现 (Behavioral Performance):
+          评估核心: 基于学生的行为数据，推断其元认知能力和学习状态。
+          打分依据: 综合分析time_spent_seconds和confidence_score。例如：
+          用时短且答对，信心高 -> 熟练掌握
+          用时长但答对，信心低 -> 缺乏自信但坚毅
+          用时短且答错，信心高 -> 轻率或概念不清
+          用时长且答错 -> 可能陷入了困境
+          在完成四个维度的评估后，请综合所有信息，生成一段学生看的，有温度的、建设性的overall_summary(20-30字）。
+          # 输出要求 (Output Constraints)
+          你的最终输出必须且只能是一个严格的、可以被程序解析的JSON对象。
+          绝对不能在JSON代码块的前后添加任何解释、问候、总结或其他无关的文字。
+          JSON的assessment_dimensions列表中，必须包含且只包含“知识掌握 (Knowledge Mastery)”、“解题逻辑 (Logical Reasoning)”、“计算准确性 (Calculation Accuracy)”、“行为表现 (Behavioral Performance)”这四个维度，顺序和名称都必须完全一致。
+          所有分数都必须是0.0到1.0之间的小数。
+          # 输出格式示例 (Output Format Example)
+          ```json{
+            "is_correct": "no",
+            "assessment_dimensions": [
+              {
+                "Knowledge Mastery": "知识掌握",
+                "score": 0.4,
+                "feedback": "对‘复合函数求导’的链式法则应用不熟练，这是本次失分的关键。"
+              },
+              {
+                "Logical Reasoning": "解题逻辑",
+                "score": 0.9,
+                "feedback": "解题思路非常清晰，正确地想到了使用导数来判断函数的单调性。"
+              },
+              {
+                "Calculation Accuracy": "计算准确性",
+                "score": 0.8,
+                "feedback": "在解不等式的过程中没有出现计算失误，计算能力很扎实。"
+              },
+              {
+                "Behavioral Performance": "行为表现",
+                "score": 0.5,
+                "feedback": "答题用时稍长，且信心较高但结果有误，可能在关键概念上存在“知识盲区”。"
+              }
+            ],
+            "overall_summary": "整体来看，你的解题大方向非常正确，这很棒！👍 主要问题出在了对‘复合函数求导’这个具体知识点的掌握上。别担心，我们只要针对性地巩固一下这个点，很快就能攻克这类问题！"
+          }
+
+
+        model: spark
+        serviceId: bm4
+        respFormat: 2
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: 根据输入的提示词，调用选定的大模型，对提示词作出回答
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    target: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    target: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+    type: customEdge
+    id: reactflow__edge-ifly-code::20238f6d-c718-4255-802a-c5f0306a5128-spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    target: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+    type: customEdge
+    id: reactflow__edge-ifly-code::20238f6d-c718-4255-802a-c5f0306a5128-spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834
+    target: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    type: customEdge
+    id: reactflow__edge-spark-llm::8584c406-15b6-450a-961f-c0ac1b5d2834-spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7
+    target: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    type: customEdge
+    id: reactflow__edge-spark-llm::85d5bd6f-bb6c-4d89-bbc9-40fb4cb696c7-spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    targetHandle: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: ifly-code::20238f6d-c718-4255-802a-c5f0306a5128
+    target: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+    type: customEdge
+    id: reactflow__edge-ifly-code::20238f6d-c718-4255-802a-c5f0306a5128-spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462
+    target: spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    type: customEdge
+    id: reactflow__edge-spark-llm::93ec7c9f-61f8-479e-8a10-81747632e462-spark-llm::f5e198f6-f239-4b69-bef9-4de54ddd6056
+    markerEnd:
+      color: '#275EFF'
+      type: arrow
+    data:
+      edgeType: curve
